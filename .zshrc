@@ -38,7 +38,12 @@ fi
 unset _antidote
 
 # Run `eval "$(cmd)"`, cached via the evalcache plugin when it's loaded.
-_init() { if (( $+functions[_evalcache] )); then _evalcache "$@"; else eval "$("$@")"; fi }
+# Called with the command's real path (e.g. .../Cellar/oh-my-posh/32.0.0/bin/oh-my-posh), so evalcache's
+# key changes on every upgrade. Otherwise the cached script keeps pointing at a version brew has removed.
+_init() {
+  local cmd=${commands[$1]:A}
+  if (( $+functions[_evalcache] )); then _evalcache "$cmd" "${@:2}"; else eval "$("$cmd" "${@:2}")"; fi
+}
 
 # Initialize oh-my-posh prompt.
 (( $+commands[oh-my-posh] )) && _init oh-my-posh init zsh --config ~/.config/oh-my-posh/default.omp.toml
@@ -253,7 +258,9 @@ export PATH="$GOPATH/bin:$PATH"
 
 # MISE. TODO: Consider replacing nvm with mise for node version handling.
 # Using --shims to shave off startup time. Mise will not auto-load [env] sections when cd'ing into a dir. Use `menv` to load [env]s.
-(( $+commands[mise] )) && _init mise activate zsh
+# Not cached via _init: `mise activate` prints a literal snapshot of $PATH, so a cached copy
+# would wipe entries added later by the parent process (e.g. Rex's CLI dir).
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
 # NVM (kept after mise so nvm's node beats mise's node shims on PATH)
 export NVM_DIR="$HOME/.nvm"
