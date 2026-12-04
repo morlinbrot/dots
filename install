@@ -15,7 +15,10 @@ DOTBOT_BIN="bin/dotbot"
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cd "${BASEDIR}"
-git submodule update --init --recursive "${DOTBOT_DIR}"
+# Skip when the repo isn't ours, e.g. a shared clone in /opt/dots linked by several users on one box.
+if [ -w "${BASEDIR}/.git" ]; then
+    git submodule update --init --recursive "${DOTBOT_DIR}"
+fi
 
 for conf in ${DEFAULT_CONFIG_PREFIX} ${@}; do
     "${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${DOTBOT_PREFIX}${conf}${CONFIG_SUFFIX}"

@@ -22,20 +22,23 @@
     ~/.config/nvim: nvim
     ~/.config/oh-my-posh: oh-my-posh
     ~/.config/rex/init.lua: rex/init.lua
+    ~/.config/rex/worktree.lua: rex/worktree.lua
+    ~/.config/rex/worktree-new.sh: rex/worktree-new.sh
     ~/.config/rustfmt/rustfmt.toml: rustfmt.toml
     ~/.config/wezterm: wezterm
     ~/.config/zed/settings.json: zed/settings.json
     ~/.config/zed/keymap.json: zed/keymap.json
     ~/.zprofile: .zprofile
     ~/.zshrc: .zshrc
-    ~/.zshrc.local: .zshrc.local
+    ~/.zshrc.local:
+      path: .zshrc.local
+      if: '[ -e .zshrc.local ]' # Untracked, so missing in fresh clones.
     ~/.zsh_plugins.txt: .zsh_plugins.txt
 
 - create:
     - ~/prx
 
 - shell:
-  - [git submodule update --init --recursive, Installing submodules]
   - git config --global include.path ~/dots/templates/git_aliases
   - git config --global core.editor "hx"
   - git config --global core.pager ""
