@@ -4,11 +4,17 @@
 rex.bind("ctrl+shift+'", "pane.split", { direction = "down" })          -- :34
 rex.bind("ctrl+shift+k", "client.prompt.previous")                     -- :48
 rex.bind("ctrl+shift+j", "client.prompt.next")                         -- :49
-rex.bind("ctrl+shift+cmd+=", "pane.balance")                           -- :43
+-- Pane management
+rex.bind("ctrl+shift+alt+h", "pane.move", { direction = "left" })
+rex.bind("ctrl+shift+alt+j", "pane.move", { direction = "down" })
+rex.bind("ctrl+shift+alt+k", "pane.move", { direction = "up" })
+rex.bind("ctrl+shift+alt+l", "pane.move", { direction = "right" })
 rex.bind("ctrl+shift+cmd+l", "pane.resize", { direction = "right" })   -- :39
 rex.bind("ctrl+shift+cmd+h", "pane.resize", { direction = "left" })    -- :40
 rex.bind("ctrl+shift+cmd+k", "pane.resize", { direction = "up" })      -- :41
 rex.bind("ctrl+shift+cmd+j", "pane.resize", { direction = "down" })    -- :42
+rex.bind("ctrl+shift+cmd+=", "pane.balance")                           -- :43
+
 rex.bind("ctrl+shift+u", "client.scroll.page_up")                      -- :46 (full page; Rex has no half-page scroll)
 rex.bind("ctrl+shift+d", "client.scroll.page_down")                    -- :47
 
@@ -44,3 +50,8 @@ local alt_keys = {
 for key, data in pairs(alt_keys) do
     rex.bind("alt+" .. key, type_into_terminal(data))
 end
+
+-- herdr-style workflows
+require("worktree")
+rex.bind("ctrl+shift+t", "worktree_new")  -- new tab with a fresh git worktree
+rex.bind("ctrl+shift+w", "worktree_close") -- remove the focused pane's worktree and close its tab
