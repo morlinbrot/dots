@@ -16,9 +16,6 @@
     ~/.config/helix/config.toml: helix/config.toml
     ~/.config/helix/languages.toml: helix/languages.toml
     ~/.config/helix/themes/githubsy.toml: helix/themes/githubsy.toml
-    ~/.config/mitos/config.toml: mitos/config.toml
-    ~/.config/mitos/languages.toml: mitos/languages.toml
-    ~/.config/mitos/themes/githubsy.toml: mitos/themes/githubsy.toml
     ~/.config/nvim: nvim
     ~/.config/oh-my-posh: oh-my-posh
     ~/.config/rex/init.lua: rex/init.lua
@@ -30,9 +27,6 @@
     ~/.config/zed/keymap.json: zed/keymap.json
     ~/.zprofile: .zprofile
     ~/.zshrc: .zshrc
-    ~/.zshrc.local:
-      path: .zshrc.local
-      if: '[ -e .zshrc.local ]' # Untracked, so missing in fresh clones.
     ~/.zsh_plugins.txt: .zsh_plugins.txt
 
 - create:
